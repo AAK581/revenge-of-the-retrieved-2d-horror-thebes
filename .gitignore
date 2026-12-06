@@ -1,0 +1,37 @@
+# build outputs
+build/
+backend/target/
+frontend/dist/
+frontend/asset_canister.wasm
+
+# dependencies
+node_modules/
+.mops/
+
+# local identity material never belongs in a repo
+*.seed
+*.secret.json
+*.key
+*.pem
+.env
+.env.*
+
+# Local chain state. `.thebes/deployed/*.most` is the EXCEPTION and is kept: it is
+# the stable-type signature of what is currently installed on each canister, and
+# without it `thebes-deploy deploy --upgrade` cannot prove your data survives an
+# upgrade — it refuses to run. It belongs with the source that produced it.
+.thebes/*
+!.thebes/deployed/
+!.thebes/deployed/*.most
+
+# Agent working notes.
+.claude/
+
+# OS / editor noise
+.DS_Store
+*.swp
+
+# Internal planning and infrastructure notes (server addresses, ops steps).
+# They stay on disk; they are not published.
+REALTIME-PLAN.md
+WAN-CHAIN-STATUS-AND-PLAN.md

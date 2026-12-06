@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+    font-family: 'Dustismo Roman';
+    src: url('./fonts/Dustismo_Roman.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Dustismo Roman';
+    src: url('./fonts/Dustismo_Roman_Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@layer base {
+    :root {
+        --radius: 0.625rem;
+        --background: 0.05 0 0;
+        --foreground: 0.95 0 0;
+        --card: 0.1 0 0;
+        --card-foreground: 0.95 0 0;
+        --popover: 0.1 0 0;
+        --popover-foreground: 0.95 0 0;
+        --primary: 0.5 0.19 27;
+        --primary-foreground: 0.97 0 0;
+        --secondary: 0.15 0 0;
+        --secondary-foreground: 0.9 0 0;
+        --muted: 0.15 0 0;
+        --muted-foreground: 0.6 0 0;
+        --accent: 0.55 0.16 45;
+        --accent-foreground: 0.05 0 0;
+        --destructive: 0.45 0.19 27;
+        --destructive-foreground: 0.95 0 0;
+        --border: 0.2 0 0;
+        --input: 0.2 0 0;
+        --ring: 0.5 0.19 27;
+
+        /* Horror-themed game colors. Chroma stays <= ~0.2 — anything
+           higher at these hues leaves the sRGB gamut and browsers clamp
+           it toward magenta, which is exactly the hot-pink bug this
+           palette replaces. */
+        --horror-red: 0.5 0.19 27;
+        --horror-blood: 0.32 0.13 27;
+        --horror-dark: 0.08 0 0;
+        --horror-light: 0.25 0 0;
+        --coin-gold: 0.75 0.13 85;
+        --monster-purple: 0.5 0.24 295;
+    }
+
+    html, body, #root {
+        height: 100%;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+}
+
+@layer utilities {
+    .horror-bg {
+        background: oklch(var(--horror-dark));
+        background-image:
+            radial-gradient(circle at 20% 50%, oklch(var(--horror-red) / 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, oklch(var(--monster-purple) / 0.1) 0%, transparent 50%);
+    }
+
+    .horror-text {
+        color: oklch(var(--horror-red));
+        text-shadow: 0 0 20px oklch(var(--horror-red) / 0.5);
+    }
+
+    .coin-glow {
+        color: oklch(var(--coin-gold));
+        text-shadow: 0 0 10px oklch(var(--coin-gold) / 0.6);
+        border-color: oklch(var(--coin-gold) / 0.3);
+    }
+
+    .monster-glow {
+        color: oklch(var(--monster-purple));
+        text-shadow: 0 0 15px oklch(var(--monster-purple) / 0.7);
+        border-color: oklch(var(--monster-purple) / 0.3);
+    }
+
+    .game-canvas {
+        image-rendering: pixelated;
+        image-rendering: -moz-crisp-edges;
+        image-rendering: crisp-edges;
+        background: oklch(var(--horror-dark));
+    }
+
+    kbd {
+        font-family: monospace;
+        font-weight: 600;
+    }
+
+    .font-horror {
+        font-family: 'Dustismo Roman', 'Georgia', serif;
+        letter-spacing: 0.04em;
+        font-weight: 700;
+    }
+
+    .title-flicker {
+        animation: title-flicker 6s linear infinite;
+    }
+
+    .menu-vignette {
+        background: radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.9) 100%);
+    }
+
+    .menu-glow {
+        background: radial-gradient(ellipse at 50% 42%, oklch(var(--horror-red) / 0.16) 0%, transparent 55%);
+        animation: menu-glow-pulse 5s ease-in-out infinite;
+    }
+
+    .menu-fog {
+        background:
+            radial-gradient(ellipse 60% 40% at 25% 70%, oklch(0.4 0 0 / 0.18) 0%, transparent 70%),
+            radial-gradient(ellipse 50% 35% at 75% 30%, oklch(0.35 0 0 / 0.14) 0%, transparent 70%);
+        animation: fog-drift 20s ease-in-out infinite alternate;
+    }
+
+    .gem-float {
+        animation: gem-float 2.6s ease-in-out infinite;
+    }
+
+    /* Menu monster: RPG Maker MZ walk cycle (col 2, 1, 2, 3 of the top
+       row on a 3x4 sheet of 72px frames shown at 360px — the sheet is
+       scaled to 1080x1440), slowed to a breathing pace, plus a slow loom. */
+    .menu-monster {
+        background-position: -360px 0;
+        animation:
+            monster-loom 7s ease-in-out infinite,
+            rmmz-step 3.6s step-end infinite;
+    }
+}
+
+@keyframes title-flicker {
+    0%, 88%, 92%, 96%, 100% { opacity: 1; }
+    89% { opacity: 0.35; }
+    91% { opacity: 0.85; }
+    94% { opacity: 0.55; }
+}
+
+@keyframes menu-glow-pulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+@keyframes fog-drift {
+    from { transform: translateX(-4%) scale(1); }
+    to { transform: translateX(4%) scale(1.08); }
+}
+
+@keyframes gem-float {
+    0%, 100% {
+        transform: translateY(0);
+        filter: drop-shadow(0 0 5px oklch(var(--horror-red) / 0.7));
+    }
+    50% {
+        transform: translateY(-7px);
+        filter: drop-shadow(0 0 14px oklch(var(--horror-red) / 1));
+    }
+}
+
+@keyframes monster-loom {
+    0%, 100% { transform: translateY(2%) scale(1); opacity: 0.45; }
+    50% { transform: translateY(0) scale(1.03); opacity: 0.6; }
+}
+
+/* Multiplayer role reveal: hold, then fade out over the last quarter. */
+.mp-intro {
+    animation: mp-intro-fade 3s ease forwards;
+}
+
+@keyframes mp-intro-fade {
+    0%, 75% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes rmmz-step {
+    0% { background-position: -360px 0; }
+    25% { background-position: 0 0; }
+    50% { background-position: -360px 0; }
+    75% { background-position: -720px 0; }
+}

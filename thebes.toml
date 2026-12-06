@@ -1,0 +1,29 @@
+[project]
+name = "revenge-of-the-retrieved-2d-thebes"
+default_network = "local"
+chain_id = 2026
+
+[networks.local]
+gateway = "http://127.0.0.1:8180"
+validators = []
+routing = "smart"
+chain_id = 31337
+
+[networks.wan-experimental]
+gateway = "https://memphis.mercaturaforum.com"
+validators = []
+routing = "smart"
+
+[canisters.backend]
+type = "backend-motoko"
+cid = 112723102560103
+wasm = "build/backend.wasm"
+build = "mops install && mkdir -p build && moc --legacy-persistence $(mops sources) -o build/backend.wasm backend/Backend.mo"
+
+[canisters.frontend]
+type = "frontend"
+cid = 99368548869172
+wasm = "frontend/asset_canister.wasm"
+build = "cd frontend && npm install && npm run build"
+bundle = "frontend/dist"
+health_check_url = "/index.html"
